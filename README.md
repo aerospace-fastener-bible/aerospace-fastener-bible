@@ -1,18 +1,34 @@
-# Aerospace Fastener Bible — prototype 0.1
+# Aerospace Fastener Bible — V0.2
 
-Static website, no dependencies, no backend. All bundled records are fictional. No proprietary data or documents are included. Do not publish proprietary data or source PDFs without authorization. The noindex tag is not access control.
+English-language static application. Public package contains only code and fictional demo records.
+Do not commit the local technical dataset, any proprietary PDF, secrets, or confidential material.
 
-## Deploy on GitHub Pages
-1. Create a GitHub repository (e.g. aerospace-fastener-bible).
-2. Upload index.html, style.css, app.js, README.md, and .nojekyll to the root of the repository on the main branch.
-3. In repository Settings > Pages, choose Deploy from a branch, main, / (root), Save.
-4. Open the URL GitHub reports. The site can also be opened locally by double-clicking index.html.
+## Upgrade GitHub Pages
+Unzip this package and replace index.html, style.css, app.js, README.md, .nojekyll
+at the existing repository root. Commit changes. GitHub Pages redeploys the site.
+Reload (Ctrl+F5) and confirm Prototype 0.2.
 
-## Import local records
-In Data & sources, export the example JSON to see the schema, then import a JSON array with unique `pn` and `family` strings. Numeric fields must be JSON numbers (inches and lbf), unknown values null. `sourceFile` is the exact filename of a local PDF; `sourcePage` is the physical PDF page (1-based), not necessarily the printed page number. Attach the PDF with the file picker. Neither the imported dataset nor PDF is uploaded. Both are session-only. They must be reattached after a reload. Browser PDF viewer page navigation support may vary.
+## Local data
+In Data & sources, select Fastener_Bible_V02_LOCAL_DATA.json in JSON dataset.
+Attach only authorised local PDFs in Original PDFs. Exact filenames are required.
+No local data are included in this repository package. The app does not intentionally
+send imported data to a server (connect-src none). External hosting still requires
+organisational authorisation; use the offline copy if not authorised.
+Data and PDF selections are session-only. Reloading clears them. No account or remote
+database is implemented. A local copy can be opened via index.html if browser policy permits.
 
-## Limitations
-- No actual standards extracted or imported in this release. No authentication, cloud persistence, approval records or OEM substitution engine.
-- Generic drawings only for selected families, not dimensionally scaled; not manufacturing drawings. No source figure extraction.
-- The similarity algorithm is an initial screening heuristic; it compares equality, not engineering interchangeability. Missing fields are not matches; the displayed coverage is weighted. A score of 10 only denotes equality of implemented applicable fields, not demonstrated equivalence. Blocking difference flags require technical assessment. No aircraft-specific approval is inferred.
-- For a future private multi-user deployment, add an authorized protected backend with authentication and server-side access control, and validate data and the family-specific comparison engine.
+## Using the database
+Search by PN, standard, material or description. Filter by family, diameter or data maturity.
+Record labels with brackets identify patterns or variants; they are not orderable PNs.
+Use Selected fields transcribed for diameter-specific screening. Find alternatives
+shows candidates with available data and identifies blocking differences. Scores are
+not approval; capped at 9.9 even when implemented fields match. A220 documentary
+links are displayed separately at the exact pattern level only. Check the original DM
+for revision, applicability, restrictions and CRC approval where needed.
+Normalized drawings are generic, not to scale, and available only for supported shapes
+with documented dimensions. Open the source PDF for exact geometry and inspection criteria.
+See original sources for missing data, complete specifications and limitations.
+
+## Validation
+JavaScript syntax and core comparison/import schema tested. Full browser UI test
+could not run in the build environment because browser navigation was blocked.
